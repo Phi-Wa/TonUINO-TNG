@@ -9,6 +9,9 @@
 #include <esp_bt_main.h>
 #include <esp_wifi.h>
 #include <esp_task_wdt.h>
+#if TonUINO_Esp32 == 300
+#include <esp_system.h>
+#endif
 #endif
 
 #include "array.hpp"
@@ -696,9 +699,12 @@ bool Tonuino::specialCard(const folderSettings &nfcTag) {
 }
 
 // generates a seed for our pseudo random number generator
-// adapted from https://rheingoldheavy.com/better-arduino-random-values
 uint32_t Tonuino::generateRamdomSeed()
 {
+#if TonUINO_Esp32 == 300
+  const uint32_t seedLongValue = esp_random();
+#else
+  // adapted from https://rheingoldheavy.com/better-arduino-random-values
   uint32_t seedLongValue = 0;
 
   for (uint8_t bitShift = 0; bitShift < 32; bitShift++) { // 32 bits in a uint32_t
@@ -709,6 +715,7 @@ uint32_t Tonuino::generateRamdomSeed()
     }
     seedLongValue |= ((seedBitValue & 0x01) << bitShift); // Build a stack of 32 flipped coins
   }
+#endif
   LOG(init_log, s_debug, F("RamdonSeed: "), seedLongValue);
   return (seedLongValue);
 }

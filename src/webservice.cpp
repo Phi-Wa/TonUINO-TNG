@@ -1112,6 +1112,9 @@ String Webservice::getInfoData(const String& id){
     #if  TonUINO_Esp32 == 200
       p = "ESP32 Wroom, ";
     #endif
+    #if  TonUINO_Esp32 == 300
+      p = "ESP32-S3 DevKitC-1, ";
+    #endif
     #ifdef THREEBUTTONS
       p += "3 Tasten";
     #endif

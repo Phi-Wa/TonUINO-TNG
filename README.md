@@ -58,15 +58,19 @@ Bei der Arduino IDE muss unter "Werkzeuge/Tools" --> "Pin Numbering" unbedingt "
 
 ## platform.io
 
-- Es werden die gleichen HW Varianten angeboten wie beim Online Upload ohne die Datei constants.hpp editieren zu müssen
+- Die folgenden HW-Varianten können ohne Änderung an `constants.hpp` ausgewählt werden:
 
 ```
-  Classic, Every, Every4808, AiO, AiOplus und Esp32
+  Classic, Every, Every4808, AiO, AiOplus, ESP32 Nano, ESP32 Wroom und ESP32-S3 DevKitC-1 N16R8
     3 Buttons
     5 Buttons
     3x3 Button Board
-    5 Buttons mit vollem Feature-Umfang (nur Every, Esp32 und AiOplus)
+    5 Buttons mit vollem Feature-Umfang (Every, ESP32 Nano, ESP32-S3 und AiOplus)
 ```
+
+Die ESP32-S3-Umgebungen konfigurieren 16 MB Flash und 8 MB OPI-PSRAM. Die passende Umgebung ist in `platformio.ini` mit `TonUINO_Esp32_S3` benannt.
+
+Standard-Pinbelegung des S3-Profils (GPIO-Nummern): Tasten Play/Up/Down 4/5/6, zusätzliche Tasten 7/8, 3x3-Tastenboard 2; MFRC522 SS/RST 10/9 und SPI MOSI/MISO/SCK 11/13/12; DFPlayer RX/TX/BUSY 17/18/14; Shutdown 15. Die eingebaute RGB-LED wird als ein NeoPixel an GPIO48 verwendet; `-D NEO_RING=1` aktiviert sie in den S3-Builds. Die drei Tasten-LEDs sind über `-D USE_LED_BUTTONS=1` auf GPIO39/40/41 aktiviert; zum Abschalten kann die Flagge aus dem jeweiligen S3-Profil entfernt werden. Bei aktivierten Tasten-LEDs sind `SPECIAL_START_SHORTCUT` (GPIO39), `HPJACKDETECT` (GPIO40), `BT_MODULE` (GPIO41/42) und `ROTARY_ENCODER` (GPIO41/42) nicht verfügbar; GPIO42 bleibt frei. Optionale, konfliktfreie Funktionen sind Verstärker 38, `NEO_RING_2` 21, `POWER_HOLD_READY` 47 und Batteriespannungsmessung 1.
 
 **Verwendung zusammen mit Visual Code**
 

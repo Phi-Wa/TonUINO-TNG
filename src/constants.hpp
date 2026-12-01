@@ -121,6 +121,7 @@
 //#define ALLinONE_Plus
 //#define TonUINO_Esp32 100 // Esp32 Nano
 //#define TonUINO_Esp32 200 // Esp32 Wroom 32
+//#define TonUINO_Esp32 300 // Esp32-S3 DevKitC-1 N16R8
 
 #include "gpioHelper.hpp"
 
@@ -277,6 +278,10 @@ static_assert(SUM_PCB == 1 , "Please uncomment exactly one of the PCB lines (Ton
 inline constexpr uint8_t   rotaryEncoderClkPin    = 36; // PF2
 inline constexpr uint8_t   rotaryEncoderDtPin     = 37; // PF3
 
+#elif TonUINO_Esp32 == 300
+inline constexpr uint8_t   rotaryEncoderClkPin    = 41;
+inline constexpr uint8_t   rotaryEncoderDtPin     = 42;
+
 #elif TonUINO_Esp32 == 200
 inline constexpr uint8_t   rotaryEncoderClkPin    = 27; // (D27)
 inline constexpr uint8_t   rotaryEncoderDtPin     = 14; // (D14)
@@ -301,6 +306,9 @@ inline constexpr bool      rotaryEncoderPullUp    = false;
 #ifdef ALLinONE_Plus
 inline constexpr uint8_t   potiPin    = A14; // AiO+ PF4
 
+#elif TonUINO_Esp32 == 300
+inline constexpr uint8_t   potiPin    = 3;
+
 #elif TonUINO_Esp32 == 200
 inline constexpr uint8_t   potiPin    = 27 ; // (D27)
 
@@ -324,6 +332,9 @@ inline constexpr uint8_t   potiPin    = A3 ; // AiO/Classic A3
 #ifdef ALLinONE_Plus
 inline constexpr uint8_t neoPixelRingPin = 10; // PB2 on AiOplus (Erweiterungsleiste (Female))
 
+#elif TonUINO_Esp32 == 300
+inline constexpr uint8_t neoPixelRingPin = 48;
+
 #elif TonUINO_Esp32 == 200
 inline constexpr uint8_t neoPixelRingPin =  2; // GPIO02 (D2) on ESP32 Wroom 32
 
@@ -336,6 +347,9 @@ inline constexpr uint8_t neoPixelNumber  = NEO_RING; // Total Number of Pixels
 #ifdef NEO_RING_2
 #ifdef ALLinONE_Plus
 inline constexpr uint8_t neoPixelRingPin2= 14; // PC0 on AiOplus (Erweiterungsleiste (Female))
+
+#elif TonUINO_Esp32 == 300
+inline constexpr uint8_t neoPixelRingPin2 = 21;
 
 #else
 inline constexpr uint8_t neoPixelRingPin2= D2; // D2 on AiO/Classic (only Every)
@@ -356,7 +370,11 @@ inline constexpr uint8_t neoPixelNumber2 = NEO_RING_2; // Total Number of Pixels
 //#define SPKONOFF
 
 #ifdef SPKONOFF
-#if not defined(ALLinONE_Plus) and not defined(ALLinONE) and not (TonUINO_Esp32 == 200)
+#if TonUINO_Esp32 == 300
+inline constexpr uint8_t       ampEnablePin     = 38;
+inline constexpr levelType     ampEnablePinType = levelType::activeHigh;
+
+#elif not defined(ALLinONE_Plus) and not defined(ALLinONE) and not (TonUINO_Esp32 == 200)
 inline constexpr uint8_t       ampEnablePin     = D6;
 inline constexpr levelType     ampEnablePinType = levelType::activeHigh;
 
@@ -375,7 +393,11 @@ inline constexpr levelType     ampEnablePinType = levelType::activeLow;
 //#define HPJACKDETECT
 
 #ifdef HPJACKDETECT
-#if not defined(ALLinONE_Plus)  and not (TonUINO_Esp32 == 200)
+#if TonUINO_Esp32 == 300
+inline constexpr uint8_t       dfPlayer_noHeadphoneJackDetect     = 40;
+inline constexpr levelType     dfPlayer_noHeadphoneJackDetectType = levelType::activeLow;
+
+#elif not defined(ALLinONE_Plus)  and not (TonUINO_Esp32 == 200)
 inline constexpr uint8_t       dfPlayer_noHeadphoneJackDetect     = D8;
 inline constexpr levelType     dfPlayer_noHeadphoneJackDetectType = levelType::activeLow;
 
@@ -433,6 +455,9 @@ inline constexpr uint8_t   specialStartShortcutPin     = 33; // PE3
 #elif (TonUINO_Esp32 == 200)
 inline constexpr uint8_t   specialStartShortcutPin     = 12; // D12
 
+#elif (TonUINO_Esp32 == 300)
+inline constexpr uint8_t   specialStartShortcutPin     = 39;
+
 #else
 inline constexpr uint8_t   specialStartShortcutPin     = A6; // A6 on AiO/Classic
 #endif // ALLinONE_Plus
@@ -450,7 +475,11 @@ inline constexpr uint8_t   specialStartShortcutTrack   = 1;
 //#define BT_MODULE
 
 #ifdef BT_MODULE
-#ifdef DFPlayerUsesHardwareSerial
+#if TonUINO_Esp32 == 300
+inline constexpr uint8_t   btModuleOnPin               = 41;
+inline constexpr uint8_t   btModulePairingPin          = 42;
+
+#elif defined(DFPlayerUsesHardwareSerial)
 inline constexpr uint8_t   btModuleOnPin               =  D2; // D2
 inline constexpr uint8_t   btModulePairingPin          =  D3; // D3
 
@@ -482,7 +511,10 @@ inline constexpr unsigned long btModulePairingPulse    = 500;
 
 
 #ifdef BAT_VOLTAGE_MEASUREMENT
-#if not defined(ALLinONE_Plus) and not defined(ALLinONE) and not (TonUINO_Esp32 == 200)
+#if TonUINO_Esp32 == 300
+inline constexpr uint8_t voltageMeasurementPin         = 1;
+
+#elif not defined(ALLinONE_Plus) and not defined(ALLinONE) and not (TonUINO_Esp32 == 200)
 inline constexpr uint8_t voltageMeasurementPin         = A5;
 
 #elif (TonUINO_Esp32 == 200)
@@ -579,9 +611,20 @@ inline constexpr uint8_t jukebox_max_cards  = 10;
 //#define USE_LED_BUTTONS
 
 #ifdef USE_LED_BUTTONS
+#if TonUINO_Esp32 == 300
+inline constexpr uint8_t led_play_pin = 39;
+inline constexpr uint8_t led_up_pin   = 40;
+inline constexpr uint8_t led_down_pin = 41;
+#else
 inline constexpr uint8_t led_play_pin = A5;
 inline constexpr uint8_t led_up_pin   = D6;
 inline constexpr uint8_t led_down_pin = D5;
+#endif
+
+#if defined(TonUINO_Esp32) && TonUINO_Esp32 == 300 && \
+    (defined(SPECIAL_START_SHORTCUT) || defined(HPJACKDETECT) || defined(BT_MODULE) || defined(ROTARY_ENCODER))
+#error "ESP32-S3 USE_LED_BUTTONS conflicts with SPECIAL_START_SHORTCUT, HPJACKDETECT, BT_MODULE, or ROTARY_ENCODER"
+#endif
 
 inline constexpr unsigned long led_update_interval = 800; // ms
 inline constexpr unsigned long led_short_blink     = 400; // ms
@@ -596,7 +639,11 @@ inline constexpr unsigned long led_short_blink     = 400; // ms
 //#define POWER_HOLD_READY
 
 #ifdef POWER_HOLD_READY
+#if TonUINO_Esp32 == 300
+inline constexpr uint8_t power_hold_ready_pin        = 47;
+#else
 inline constexpr uint8_t power_hold_ready_pin        = A6;
+#endif
 inline constexpr levelType power_hold_ready_pin_type = levelType::activeHigh;
 #endif
 
@@ -958,6 +1005,57 @@ inline constexpr levelType     shutdownPinType  = levelType::activeLow;
 #endif
 inline constexpr uint8_t       openAnalogPin    = 39; // (VN)
 inline constexpr unsigned long cycleTime        = 50;
+
+// ####### Esp32-S3-DevKitC-1 N16R8 ##################
+
+#elif TonUINO_Esp32 == 300
+// ####### buttons ####################################
+
+inline constexpr uint8_t   buttonPausePin  = 4;
+
+#ifdef FIVEBUTTONS
+inline constexpr uint8_t   buttonUpPin     = 5;
+inline constexpr uint8_t   buttonDownPin   = 6;
+inline constexpr uint8_t   buttonFourPin   = 7;
+inline constexpr uint8_t   buttonFivePin   = 8;
+#else
+inline constexpr uint8_t   buttonUpPin     = 5;
+inline constexpr uint8_t   buttonDownPin   = 6;
+#endif
+
+#ifdef BUTTONS3X3
+inline constexpr uint8_t   button3x3Pin    = 2;
+#endif
+
+inline constexpr levelType buttonPinType   = levelType::activeLow;
+inline constexpr uint32_t  buttonDbTime    = 25;
+
+// ####### chip_card ###################################
+
+inline constexpr uint32_t cardCookie       = 0x1337b347;
+inline constexpr uint8_t  cardVersion      = 0x02;
+inline constexpr byte     mfrc522_RSTPin  = 9;
+inline constexpr byte     mfrc522_SSPin   = 10;
+inline constexpr uint8_t  cardRemoveDelay = 3;
+
+// ####### mp3 #########################################
+
+#ifndef DFPlayerUsesHardwareSerial
+#define DFPlayerUsesHardwareSerial
+#endif
+inline constexpr HardwareSerial &dfPlayer_serial = Serial1;
+inline constexpr uint8_t       dfPlayer_receivePin  = 17;
+inline constexpr uint8_t       dfPlayer_transmitPin = 18;
+inline constexpr uint8_t       maxTracksInFolder    = 255;
+inline constexpr uint8_t       dfPlayer_busyPin     = 14;
+inline constexpr levelType     dfPlayer_busyPinType = levelType::activeLow;
+
+// ####### tonuino #####################################
+
+inline constexpr uint8_t       shutdownPin     = 15;
+inline constexpr levelType     shutdownPinType = levelType::activeLow;
+inline constexpr uint8_t       openAnalogPin    = 1;
+inline constexpr unsigned long cycleTime       = 50;
 
 #else //  TonUINO_Esp32 == *
 static_assert(false, "Not supported Esp32 HW type");

@@ -49,6 +49,9 @@ Mp3::Mp3(Settings &settings)
 , settings{settings}
 #endif /* DFPlayerUsesHardwareSerial */
 {
+#if TonUINO_Esp32 == 300
+  dfPlayer_serial.setPins(dfPlayer_receivePin, dfPlayer_transmitPin);
+#endif
   // Busy Pin
   input_pin_mode(dfPlayer_busyPin, dfPlayer_busyPinType);
 

@@ -12,6 +12,7 @@
 //#define ALLinONE_Plus                 // AllInOne Plus Platine
 //#define TonUINO_Esp32 100             // Arduino Nano ESP32
 //#define TonUINO_Esp32 200             // ESP32 Wroom
+//#define TonUINO_Esp32 300             // ESP32-S3 DevKitC-1
 
 // -------------------------------------------------------------------------------------------------------------------------------
 //            Anpassung des Bedienkonzeptes
